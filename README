@@ -1,0 +1,141 @@
+# Three-Tier Web Application (POC)
+
+## Description
+
+This is a basic **3-tier web application architecture** for a proof-of-concept (POC) deployment in a single AWS Availability Zone.
+
+Users access the system through an **Internet Gateway** to a **public subnet** that contains:
+
+* An Amazon EC2 Web Server
+* A NAT Gateway
+
+Traffic flows from the web tier to a **private application subnet** containing an Amazon EC2 Application Server.
+
+The application server communicates with an **Amazon RDS database instance** located in a dedicated **database subnet**.
+
+All resources are deployed within a single **Amazon Virtual Private Cloud (VPC)**.
+
+## Architecture Overview
+
+```text
+Internet
+    |
+Internet Gateway
+    |
++------------------------+
+| Public Subnet          |
+|                        |
+|  EC2 Web Server        |
+|  NAT Gateway           |
++------------------------+
+            |
+            v
++------------------------+
+| Private App Subnet     |
+|                        |
+|  EC2 App Server        |
++------------------------+
+            |
+            v
++------------------------+
+| Database Subnet        |
+|                        |
+|  Amazon RDS            |
++------------------------+
+
+All resources reside within a single VPC.
+```
+
+## Objectives
+
+In this project, you will learn how to:
+
+### 1. Design a Proof of Concept Web Application
+
+* Understand network requirements
+* Design VPCs and subnets
+* Select appropriate compute services
+* Design storage and database components
+* Implement security controls between tiers
+
+### 2. Validate Requirements
+
+* Evaluate application requirements
+* Implement monitoring and observability
+* Understand load balancing concepts
+* Learn Auto Scaling fundamentals
+* Explore high availability and resiliency patterns
+
+### 3. Design a Final Three-Tier Architecture
+
+* Separate presentation, application, and data layers
+* Apply AWS architectural best practices
+* Improve security through network segmentation
+* Increase scalability and reliability
+* Prepare the application for production deployment
+
+## AWS Services Used
+
+* Amazon VPC
+* Internet Gateway
+* Public and Private Subnets
+* Amazon EC2
+* Amazon RDS
+* NAT Gateway
+* Security Groups
+* Route Tables
+
+## Three Tiers Explained
+
+### Presentation Tier (Web Layer)
+
+Responsible for:
+
+* Serving web pages
+* Handling user requests
+* Forwarding requests to the application tier
+
+**Service:** Amazon EC2
+
+### Application Tier (Business Logic Layer)
+
+Responsible for:
+
+* Processing business logic
+* Communicating with the database
+* Returning responses to the web tier
+
+**Service:** Amazon EC2
+
+### Data Tier (Database Layer)
+
+Responsible for:
+
+* Storing application data
+* Handling database queries
+* Providing persistent storage
+
+**Service:** Amazon RDS
+
+## Learning Outcomes
+
+By completing this project, you will gain hands-on experience with:
+
+* AWS networking fundamentals
+* Multi-tier application architecture
+* EC2 deployment and management
+* Database deployment using RDS
+* Network security and segmentation
+* Traffic flow between application tiers
+* Basic high availability concepts
+* Monitoring and scalability planning
+
+## Expected Result
+
+A functional 3-tier web application running on AWS where:
+
+1. Users connect to a web server.
+2. The web server communicates with an application server.
+3. The application server interacts with a database.
+4. All components are securely isolated within a VPC.
+5. The architecture follows AWS best practices for a proof-of-concept deployment.
